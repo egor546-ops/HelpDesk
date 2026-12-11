@@ -13,7 +13,7 @@ namespace HelpDesk.Core
         {
             if (priority == Priority.Critical)
             {
-                return createdAt.AddMinutes(4);
+                return createdAt.AddHours(4);
             }
             if (priority == Priority.High)
             {
