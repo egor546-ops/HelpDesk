@@ -57,12 +57,12 @@ namespace HelpDesk.App
 
                 _isLoaded = true;
                 await LoadTicketsAsync();
-            }
+        }
             catch (Exception ex)
             {
-                MessageBox.Show("Ошибка подключения к БД: " + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
+                MessageBox.Show("Ошибка" + ex.Message, "Ошибка", MessageBoxButton.OK, MessageBoxImage.Error);
             }
-        }
+}
 
         private async System.Threading.Tasks.Task LoadEmployeesFilterAsync()
         {
@@ -74,9 +74,12 @@ namespace HelpDesk.App
             allOption.FullName = "Все исполнители";
             filterList.Add(allOption);
 
-            foreach (Employee emp in activeEmployees)
+            if (activeEmployees != null)
             {
-                filterList.Add(emp);
+                foreach (Employee emp in activeEmployees)
+                {
+                    filterList.Add(emp);
+                }
             }
 
             AssigneeFilterCombo.ItemsSource = filterList;
