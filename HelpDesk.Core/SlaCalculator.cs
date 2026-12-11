@@ -4,11 +4,16 @@ namespace HelpDesk.Core
 {
     public class SlaCalculator
     {
+        public DateTimeOffset CalculateSlaDeadline(Ticket ticket)
+        {
+            return CalculateSlaDeadline(ticket.CreatedAt, ticket.Priority);
+        }
+
         public DateTimeOffset CalculateSlaDeadline(DateTimeOffset createdAt, Priority priority)
         {
             if (priority == Priority.Critical)
             {
-                return createdAt.AddHours(4);
+                return createdAt.AddMinutes(4);
             }
             if (priority == Priority.High)
             {
@@ -26,22 +31,22 @@ namespace HelpDesk.Core
             throw new DomainException("Неизвестный приоритет заявки.");
         }
 
-        public bool IsOverdue(DateTimeOffset createdAt, Priority priority, Status status, DateTimeOffset now)
+        public bool IsOverdue(Ticket ticket, DateTimeOffset now)
         {
-            if (status == Status.Closed)
+            if (ticket.Status == Status.Closed)
             {
                 return false;
             }
-            if (status == Status.Cancelled)
+            if (ticket.Status == Status.Cancelled)
             {
                 return false;
             }
-            if (status == Status.Resolved)
+            if (ticket.Status == Status.Resolved)
             {
                 return false;
             }
 
-            DateTimeOffset deadline = CalculateSlaDeadline(createdAt, priority);
+            DateTimeOffset deadline = CalculateSlaDeadline(ticket);
             bool result = now > deadline;
             return result;
         }

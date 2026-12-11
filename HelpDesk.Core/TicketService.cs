@@ -106,7 +106,7 @@ namespace HelpDesk.Core
 
             foreach (Ticket ticket in allTickets)
             {
-                bool isOverdue = _slaCalculator.IsOverdue(ticket.CreatedAt, ticket.Priority, ticket.Status, now);
+                bool isOverdue = _slaCalculator.IsOverdue(ticket, now);
                 if (isOverdue)
                 {
                     overdueList.Add(ticket);
@@ -135,7 +135,7 @@ namespace HelpDesk.Core
                 int currentCount = stats.CountByStatus[ticket.Status];
                 stats.CountByStatus[ticket.Status] = currentCount + 1;
 
-                bool isOverdue = _slaCalculator.IsOverdue(ticket.CreatedAt, ticket.Priority, ticket.Status, now);
+                bool isOverdue = _slaCalculator.IsOverdue(ticket, now);
                 if (isOverdue)
                 {
                     stats.OverdueCount = stats.OverdueCount + 1;
